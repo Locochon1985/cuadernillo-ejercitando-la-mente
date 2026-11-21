@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Código QR — Presentación "Ejercitando la mente"</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%23faf6ec' stroke='%23c25934' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='1.3' fill='%23b9b09d'/%3E%3Ccircle cx='9' cy='16' r='1.3' fill='%23b9b09d'/%3E%3Ccircle cx='9' cy='22' r='1.3' fill='%23b9b09d'/%3E%3Cline x1='13' y1='10' x2='23' y2='10' stroke='%231e4b7a' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='13' y1='16' x2='23' y2='16' stroke='%234e5652' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='13' y1='22' x2='20' y2='22' stroke='%234e5652' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #faf6ec;
+      color: #1e2321;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .slide-card {
+      width: 100%;
+      max-width: 720px;
+      background: #ffffff;
+      border: 2px solid #dfd5c2;
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(40, 30, 15, 0.12);
+    }
+    h1 {
+      font-family: "Georgia", serif;
+      font-size: 2rem;
+      margin: 0 0 8px;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: #4e5652;
+      margin: 0 0 24px;
+    }
+    .qr-frame {
+      display: inline-flex;
+      padding: 18px;
+      background: #fff;
+      border: 2px dashed #c25934;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .url-display {
+      font-family: "Courier New", monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e4b7a;
+      word-break: break-all;
+      margin-bottom: 22px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      border-top: 1px solid #ece5d5;
+      padding-top: 18px;
+    }
+    input[type="url"] {
+      flex: 1 1 280px;
+      padding: 10px 12px;
+      border: 1px solid #cfc4ae;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #c25934;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #9e4323; }
+    .hint {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin-top: 10px;
+    }
+    @media print {
+      .controls, .hint { display: none; }
+      body { background: #fff; }
+      .slide-card { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="slide-card">
+    <h1>Escaneá para abrir el cuadernillo</h1>
+    <p class="subtitle">Taller "Ejercitando la mente" · Centro de Jubilados de Reconquista</p>
+
+    <div class="qr-frame">
+      <div id="qrcode" aria-label="Código QR de acceso"></div>
+    </div>
+
+    <div class="url-display" id="url-display"></div>
+
+    <div class="controls">
+      <input type="url" id="url-input" placeholder="Pegá acá tu URL de Firebase (ej: https://tu-proyecto.web.app)">
+      <button type="button" id="btn-update">Actualizar QR</button>
+    </div>
+    <p class="hint">
+      Tip: Podés proyectar esta pantalla en la diapositiva 1 o imprimirla / hacer captura de pantalla.
+    </p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    const qrContainer = document.getElementById("qrcode");
+    const urlDisplay = document.getElementById("url-display");
+    const urlInput = document.getElementById("url-input");
+    const defaultUrl = window.location.origin + "/index.html";
+
+    function renderQR(targetUrl) {
+      qrContainer.innerHTML = "";
+      urlDisplay.textContent = targetUrl;
+      if (typeof QRCode === "undefined") {
+        qrContainer.textContent = "Conectate a internet para generar la imagen QR.";
+        return;
+      }
+      new QRCode(qrContainer, {
+        text: targetUrl,
+        width: 260,
+        height: 260,
+        colorDark: "#1e2321",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    urlInput.value = defaultUrl;
+    renderQR(defaultUrl);
+
+    document.getElementById("btn-update").addEventListener("click", () => {
+      const val = urlInput.value.trim();
+      if (val) renderQR(val);
+    });
+  </script>
+</body>
+</html>

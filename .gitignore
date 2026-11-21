@@ -1,0 +1,11 @@
+# Herramientas internas / agentes
+.atl/
+
+# Firebase Hosting
+.firebase/
+firebase-debug.log*
+
+# Sistema operativo y temporales
+.DS_Store
+Thumbs.db
+*.log
