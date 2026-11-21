@@ -79,13 +79,8 @@
       cursor: pointer;
     }
     button:hover { background: #9e4323; }
-    .hint {
-      font-size: 0.82rem;
-      color: #6b7280;
-      margin-top: 10px;
-    }
     @media print {
-      .controls, .hint { display: none; }
+      .controls { display: none; }
       body { background: #fff; }
       .slide-card { box-shadow: none; border: none; }
     }
@@ -106,9 +101,6 @@
       <input type="url" id="url-input" placeholder="Pegá acá tu URL de Firebase (ej: https://tu-proyecto.web.app)">
       <button type="button" id="btn-update">Actualizar QR</button>
     </div>
-    <p class="hint">
-      Tip: Podés proyectar esta pantalla en la diapositiva 1 o imprimirla / hacer captura de pantalla.
-    </p>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
