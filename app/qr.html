@@ -46,14 +46,6 @@
       border-radius: 12px;
       margin-bottom: 18px;
     }
-    .url-display {
-      font-family: "Courier New", monospace;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #1e4b7a;
-      word-break: break-all;
-      margin-bottom: 22px;
-    }
     .controls {
       display: flex;
       gap: 10px;
@@ -95,8 +87,6 @@
       <div id="qrcode" aria-label="Código QR de acceso"></div>
     </div>
 
-    <div class="url-display" id="url-display"></div>
-
     <div class="controls">
       <input type="url" id="url-input" placeholder="Pegá acá tu URL de Firebase (ej: https://tu-proyecto.web.app)">
       <button type="button" id="btn-update">Actualizar QR</button>
@@ -106,13 +96,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
     const qrContainer = document.getElementById("qrcode");
-    const urlDisplay = document.getElementById("url-display");
     const urlInput = document.getElementById("url-input");
     const defaultUrl = window.location.origin + "/index.html";
 
     function renderQR(targetUrl) {
       qrContainer.innerHTML = "";
-      urlDisplay.textContent = targetUrl;
       if (typeof QRCode === "undefined") {
         qrContainer.textContent = "Conectate a internet para generar la imagen QR.";
         return;
