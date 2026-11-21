@@ -9,18 +9,21 @@
   <meta property="og:description" content="Experiencia interactiva del taller Ejercitando la mente · Centro de Jubilados y Pensionados de Reconquista.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%23faf6ec' stroke='%23c25934' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='1.3' fill='%23b9b09d'/%3E%3Ccircle cx='9' cy='16' r='1.3' fill='%23b9b09d'/%3E%3Ccircle cx='9' cy='22' r='1.3' fill='%23b9b09d'/%3E%3Cline x1='13' y1='10' x2='23' y2='10' stroke='%231e4b7a' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='13' y1='16' x2='23' y2='16' stroke='%234e5652' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='13' y1='22' x2='20' y2='22' stroke='%234e5652' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <main class="app-shell">
     <div class="top-meta" aria-label="Progreso del cuadernillo">
       <span id="meta-label">Cuadernillo N.° 1 · Reconquista</span>
-      <div class="progress-dots" id="progress-dots" aria-hidden="true">
-        <span class="dot is-current"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
+      <div class="meta-right">
+        <button type="button" class="btn-sound" id="btn-sound" aria-label="Silenciar sonidos" aria-pressed="false" title="Sonidos activados">🔊</button>
+        <div class="progress-dots" id="progress-dots" aria-hidden="true">
+          <span class="dot is-current"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
       </div>
     </div>
 
@@ -265,6 +268,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

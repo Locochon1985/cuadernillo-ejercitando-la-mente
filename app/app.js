@@ -39,8 +39,11 @@
   let dodgeAttempts = 0;
   let fillTimer = null;
   let prevFoundCount = 0;
+  let soundEnabled = true;
+  let audioCtx = null;
 
   const metaLabel = document.getElementById("meta-label");
+  const btnSound = document.getElementById("btn-sound");
   const dots = Array.from(document.querySelectorAll("#progress-dots .dot"));
   const paperSheet = document.querySelector(".paper-sheet");
 
@@ -84,6 +87,56 @@
     }
   }
 
+  function getAudioContext() {
+    if (!soundEnabled || typeof window === "undefined") return null;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playTone(freq, duration, { type = "sine", gain = 0.06, delay = 0, endFreq = null } = {}) {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const start = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const vol = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, start);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, start + duration);
+    vol.gain.setValueAtTime(0.0001, start);
+    vol.gain.linearRampToValueAtTime(gain, start + 0.01);
+    vol.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    osc.connect(vol);
+    vol.connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + duration + 0.02);
+  }
+
+  function playSound(kind) {
+    if (!soundEnabled) return;
+    if (kind === "tap") {
+      playTone(520, 0.045, { gain: 0.04, endFreq: 380 });
+    } else if (kind === "type") {
+      playTone(640, 0.03, { gain: 0.028, endFreq: 540 });
+    } else if (kind === "page") {
+      playTone(330, 0.08, { gain: 0.04, endFreq: 440 });
+    } else if (kind === "error") {
+      playTone(230, 0.14, { type: "triangle", gain: 0.055, endFreq: 155 });
+    } else if (kind === "focus") {
+      playTone(280, 0.52, { gain: 0.045, endFreq: 560 });
+      playTone(659.25, 0.16, { gain: 0.055, delay: 0.45 });
+    } else if (kind === "word") {
+      playTone(523.25, 0.09, { gain: 0.055 });
+      playTone(659.25, 0.14, { gain: 0.055, delay: 0.07 });
+    } else if (kind === "success") {
+      playTone(523.25, 0.09, { gain: 0.055 });
+      playTone(659.25, 0.09, { gain: 0.055, delay: 0.07 });
+      playTone(783.99, 0.18, { gain: 0.06, delay: 0.14 });
+    }
+  }
+
   function showScreen(index) {
     currentScreen = index;
     SCREENS.forEach((screen, idx) => {
@@ -106,6 +159,7 @@
 
   // --- Pantalla 1: Sopa de letras ---
   function openBlurPopup() {
+    playSound("error");
     blurPopup.classList.remove("is-hidden");
     btnCloseBlurPopup.focus();
   }
@@ -133,6 +187,7 @@
 
     if (foundCount > prevFoundCount) {
       vibrate(25);
+      playSound(foundCount === TARGET_WORDS.length ? "success" : "word");
     }
     prevFoundCount = foundCount;
 
@@ -159,6 +214,7 @@
             return;
           }
           cell.classList.toggle("is-marked");
+          playSound("tap");
           updateFoundWords();
         });
         wordGridEl.appendChild(cell);
@@ -170,6 +226,7 @@
   function putOnGlasses() {
     if (glassesOn) return;
     glassesOn = true;
+    playSound("focus");
     blurContainer.classList.add("is-clear");
     squintFeedback.textContent = "¡Ahora sí! Ya podés marcar las letras con Lucas.";
     squintFeedback.style.color = "#2c6e49";
@@ -211,6 +268,7 @@
 
   function revealTeresaPrompt() {
     if (teresaHelped) return;
+    playSound("error");
     misprintBanner.classList.remove("is-hidden");
     btnTeresa.classList.remove("is-hidden");
     tapHint2.classList.add("is-hidden");
@@ -219,6 +277,7 @@
   function askTeresa() {
     if (teresaHelped) return;
     teresaHelped = true;
+    playSound("tap");
     btnTeresa.classList.add("is-hidden");
     teresaChat.classList.remove("is-hidden");
 
@@ -228,6 +287,7 @@
       if (i >= slots.length) {
         window.clearInterval(fillTimer);
         fillTimer = null;
+        playSound("success");
         note2.classList.remove("is-hidden");
         next2.classList.remove("is-hidden");
         return;
@@ -235,6 +295,7 @@
       const slot = slots[i];
       slot.textContent = slot.dataset.char;
       slot.classList.add("is-filled");
+      playSound("type");
       i += 1;
     }, 65);
   }
@@ -245,6 +306,7 @@
     if (event) event.preventDefault();
     dodgeAttempts += 1;
     vibrate([20, 30, 20]);
+    playSound("error");
 
     const offsetX = Math.round((Math.random() - 0.5) * 140);
     const offsetY = Math.round((Math.random() - 0.5) * 26);
@@ -264,6 +326,7 @@
   function askRosi() {
     if (rosiHelped) return;
     rosiHelped = true;
+    playSound("success");
     btnRosi.classList.remove("is-pulsing");
     btnRosi.classList.add("is-hidden");
     btnTinyGoogle.style.transform = "translate(0, 0)";
@@ -333,7 +396,19 @@
   }
 
   // Eventos
-  document.getElementById("btn-start").addEventListener("click", () => showScreen(1));
+  btnSound.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    btnSound.textContent = soundEnabled ? "🔊" : "🔇";
+    btnSound.setAttribute("aria-pressed", String(!soundEnabled));
+    btnSound.setAttribute("aria-label", soundEnabled ? "Silenciar sonidos" : "Activar sonidos");
+    btnSound.title = soundEnabled ? "Sonidos activados" : "Sonidos silenciados";
+    if (soundEnabled) playSound("tap");
+  });
+
+  document.getElementById("btn-start").addEventListener("click", () => {
+    playSound("page");
+    showScreen(1);
+  });
   blurContainer.addEventListener("click", (event) => {
     if (!glassesOn && !event.target.closest(".word-cell")) {
       btnGlasses.classList.remove("is-hidden");
@@ -350,7 +425,10 @@
     }
   });
   btnGlasses.addEventListener("click", putOnGlasses);
-  next1.addEventListener("click", () => showScreen(2));
+  next1.addEventListener("click", () => {
+    playSound("page");
+    showScreen(2);
+  });
 
   tonerSmudge.addEventListener("click", revealTeresaPrompt);
   tonerSmudge.addEventListener("keydown", (event) => {
@@ -360,16 +438,25 @@
     }
   });
   btnTeresa.addEventListener("click", askTeresa);
-  next2.addEventListener("click", () => showScreen(3));
+  next2.addEventListener("click", () => {
+    playSound("page");
+    showScreen(3);
+  });
 
   btnTinyGoogle.addEventListener("mouseenter", dodgeTinyButton);
   btnTinyGoogle.addEventListener("touchstart", dodgeTinyButton, { passive: false });
   btnTinyGoogle.addEventListener("click", dodgeTinyButton);
   btnRosi.addEventListener("click", askRosi);
-  next3.addEventListener("click", () => showScreen(4));
+  next3.addEventListener("click", () => {
+    playSound("page");
+    showScreen(4);
+  });
 
   document.querySelectorAll(".btn-prev").forEach((btn) =>
-    btn.addEventListener("click", () => showScreen(Number(btn.dataset.prev)))
+    btn.addEventListener("click", () => {
+      playSound("page");
+      showScreen(Number(btn.dataset.prev));
+    })
   );
 
   const REFLECTION_REPLIES = {
@@ -379,6 +466,7 @@
 
   reflectionButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
+      playSound("success");
       reflectionButtons.forEach((other) => {
         other.classList.toggle("is-selected", other === btn);
         other.disabled = true;
@@ -389,7 +477,10 @@
     });
   });
 
-  document.getElementById("btn-restart").addEventListener("click", resetApp);
+  document.getElementById("btn-restart").addEventListener("click", () => {
+    playSound("page");
+    resetApp();
+  });
 
   // Inicialización
   buildWordGrid();
