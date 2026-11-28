@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#d7be9e">
   <meta name="description" content="Presentación del seminario final sobre vínculos afectivos y sentido de pertenencia en el taller Ejercitando la mente · Reconquista (2025).">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%23fbf8ef' stroke='%23c55836' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='1.3' fill='%23b9a88e'/%3E%3Ccircle cx='9' cy='16' r='1.3' fill='%23b9a88e'/%3E%3Ccircle cx='9' cy='22' r='1.3' fill='%23b9a88e'/%3E%3Cline x1='13' y1='10' x2='23' y2='10' stroke='%231f4e79' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='13' y1='16' x2='23' y2='16' stroke='%23524a42' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='13' y1='22' x2='20' y2='22' stroke='%23524a42' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="presentacion.css?v=13">
+  <link rel="stylesheet" href="presentacion.css?v=14">
 </head>
 <body>
   <div class="deck-shell" id="deck-shell">
@@ -431,9 +431,11 @@
 
     <!-- Controles inferiores -->
     <footer class="deck-controls" aria-label="Navegación entre diapositivas">
-      <button type="button" class="btn-nav" id="btn-prev" disabled>← Anterior</button>
+      <div class="nav-pair">
+        <button type="button" class="btn-nav" id="btn-prev" disabled>← Anterior</button>
+        <button type="button" class="btn-nav btn-nav-next" id="btn-next">Siguiente →</button>
+      </div>
       <span class="deck-hint" id="deck-hint">Portada</span>
-      <button type="button" class="btn-nav btn-nav-next" id="btn-next">Siguiente →</button>
     </footer>
   </div>
 
