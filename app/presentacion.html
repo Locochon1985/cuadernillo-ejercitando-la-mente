@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentación — Taller "Ejercitando la mente"</title>
+  <meta name="theme-color" content="#d7be9e">
+  <meta name="description" content="Presentación del seminario final sobre vínculos afectivos y sentido de pertenencia en el taller Ejercitando la mente · Reconquista (2025).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%23fbf8ef' stroke='%23c55836' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='1.3' fill='%23b9a88e'/%3E%3Ccircle cx='9' cy='16' r='1.3' fill='%23b9a88e'/%3E%3Ccircle cx='9' cy='22' r='1.3' fill='%23b9a88e'/%3E%3Cline x1='13' y1='10' x2='23' y2='10' stroke='%231f4e79' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='13' y1='16' x2='23' y2='16' stroke='%23524a42' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='13' y1='22' x2='20' y2='22' stroke='%23524a42' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="presentacion.css?v=13">
+</head>
+<body>
+  <div class="deck-shell" id="deck-shell">
+    <!-- Barra superior de navegación y herramientas -->
+    <header class="deck-topbar" aria-label="Controles de presentación">
+      <div class="topbar-links">
+        <a class="chip-link" href="index.html" title="Ir al cuadernillo interactivo">
+          📄 Cuadernillo
+        </a>
+        <a class="chip-link" href="qr.html" title="Ir a la pantalla del código QR">
+          📱 QR
+        </a>
+      </div>
+
+      <div class="topbar-progress">
+        <span class="slide-counter" id="slide-counter">1 / 9</span>
+        <div class="slide-dots" id="slide-dots" role="tablist" aria-label="Ir a diapositiva"></div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="chip-btn" id="btn-sound" aria-label="Silenciar sonidos" aria-pressed="false" title="Sonidos activados">🔊</button>
+        <button type="button" class="chip-btn" id="btn-overview" aria-expanded="false" aria-controls="overview-modal" title="Ver todas las diapositivas">
+          📑 Índice
+        </button>
+        <button type="button" class="chip-btn" id="btn-fullscreen" aria-pressed="false" title="Pantalla completa (F)">
+          ⛶ Ampliar
+        </button>
+      </div>
+    </header>
+
+    <!-- Escenario principal de diapositiva -->
+    <main class="deck-stage">
+      <article class="deck-sheet" id="deck-sheet" aria-live="polite">
+        <div class="deck-inner">
+
+          <!-- SLIDE 1: PORTADA -->
+          <section class="slide slide-cover is-active" data-title="Portada" aria-labelledby="slide-title-1">
+            <div class="sheet-header">
+              <span class="stamp">Ciencias de la Educación</span>
+              <span class="page-num">Diapositiva 1 / 9</span>
+            </div>
+
+            <div class="slide-grid slide-grid-hero">
+              <div class="slide-copy">
+                <p class="eyebrow">Instituto Superior de Profesorado N.° 4 "Ángel Cárcano"</p>
+                <h1 id="slide-title-1">Taller <span class="highlight">"Ejercitando la mente"</span></h1>
+                <div class="meta-pills">
+                  <span class="meta-pill">📍 Centro de Jubilados y Pensionados · Reconquista</span>
+                  <span class="meta-pill">🏛️ Área de Personas Mayores · 2025</span>
+                  <span class="meta-pill">🕓 Viernes · 16:00 a 18:00 hs</span>
+                </div>
+              </div>
+
+              <div class="slide-visual hero-visual">
+                <div class="illustration-card">
+                  <img src="assets/svg/cartilla-mesa.svg?v=3" alt="Participante mayor en el tablón resolviendo una cartilla de sopa de letras con mate">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 2: PROBLEMA Y OBJETIVOS -->
+          <section class="slide slide-problem" data-title="Problema y objetivos" aria-labelledby="slide-title-2">
+            <div class="sheet-header">
+              <span class="stamp">Problema y Objetivos</span>
+              <span class="page-num">Diapositiva 2 / 9</span>
+            </div>
+
+            <div class="slide-grid slide-grid-two">
+              <div class="slide-copy">
+                <h2 id="slide-title-2">¿Qué nos propusimos comprender?</h2>
+                <blockquote class="paper-quote">
+                  ¿Qué impacto generan los talleres municipales en la configuración de vínculos afectivos y el sentido de pertenencia en personas de 60 a 75 años?
+                </blockquote>
+
+                <div class="cards-stack">
+                  <div class="info-card">
+                    <strong>Objetivo general</strong>
+                    <p>Analizar la incidencia del taller en el fortalecimiento de los lazos afectivos entre quienes participan.</p>
+                  </div>
+                  <div class="info-card">
+                    <strong>Ejes específicos</strong>
+                    <p>Identificar vínculos simétricos y asimétricos, y describir factores que sostienen la permanencia.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slide-visual">
+                <div class="illustration-card">
+                  <img src="assets/svg/coordinadora-cartillas.svg?v=3" alt="Coordinadora Rosi con cartillas del taller y birome guiando la actividad">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 3: MARCO TEÓRICO-POLÍTICO -->
+          <section class="slide slide-pillars" data-title="Marco político-pedagógico" aria-labelledby="slide-title-3">
+            <div class="sheet-header">
+              <span class="stamp">Marco Político-Pedagógico</span>
+              <span class="page-num">Diapositiva 3 / 9</span>
+            </div>
+
+            <h2 id="slide-title-3">De la pasividad a la <span class="highlight">ciudadanía activa</span></h2>
+
+            <div class="slide-grid slide-grid-pillars">
+              <div class="pillar-list">
+                <article class="pillar-card">
+                  <span class="pillar-tag">Bernardini</span>
+                  <h3>Nueva Longevidad</h3>
+                  <p>La vejez como etapa de propósito, autonomía y rediseño del proyecto vital.</p>
+                </article>
+                <article class="pillar-card">
+                  <span class="pillar-tag">Marco Legal</span>
+                  <h3>Ley N.° 27.360</h3>
+                  <p>Reconoce a las personas mayores como sujetos plenos de derecho a la educación y participación.</p>
+                </article>
+                <article class="pillar-card">
+                  <span class="pillar-tag">Trilla</span>
+                  <h3>Educación No Formal</h3>
+                  <p>Espacio flexible y situado que rompe con el edadismo y la rigidez escolar.</p>
+                </article>
+              </div>
+
+              <div class="slide-visual dual-svg">
+                <div class="illustration-card">
+                  <img src="assets/svg/rompecabezas.svg?v=3" alt="Persona mayor armando un rompecabezas de colores en el tablón">
+                </div>
+                <div class="illustration-card">
+                  <img src="assets/svg/dinamica-flota.svg?v=3" alt="Dos personas mayores riendo en dinámica grupal con flota-flota">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 4: METODOLOGÍA -->
+          <section class="slide slide-method" data-title="Cómo investigamos" aria-labelledby="slide-title-4">
+            <div class="sheet-header">
+              <span class="stamp">Marco Metodológico</span>
+              <span class="page-num">Diapositiva 4 / 9</span>
+            </div>
+
+            <h2 id="slide-title-4">Mirada situada desde el trabajo de campo</h2>
+
+            <div class="slide-grid slide-grid-two">
+              <div class="slide-copy">
+                <div class="cards-stack">
+                  <div class="info-card">
+                    <strong>Observación participante</strong>
+                    <p>Registro en cuadernos de campo de los encuentros semanales de los viernes.</p>
+                  </div>
+                  <div class="info-card">
+                    <strong>Entrevistas semiestructuradas</strong>
+                    <p>Voces en profundidad de la coordinadora y de participantes del taller.</p>
+                  </div>
+                  <div class="info-card">
+                    <strong>Encuestas breves</strong>
+                    <p>Sondeo complementario sobre motivaciones, clima grupal y bienestar.</p>
+                  </div>
+                </div>
+
+                <div class="field-callout">
+                  <strong>El escenario:</strong> Salón amplio y luminoso, con tablones en grupo que habilitan el contacto cara a cara.
+                </div>
+
+                <div class="voice-bubble">
+                  "Encontrarme con compañeras nuevas. Compartir el mate."
+                  <cite class="voice-source">Encuesta N.° 14</cite>
+                </div>
+              </div>
+
+              <div class="slide-visual">
+                <div class="illustration-card">
+                  <img src="assets/svg/tablon-mate.svg?v=3" alt="Grupo de personas mayores alrededor de un tablón compartiendo mate, cosas dulces y fotocopias">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 5: TRAMA VINCULAR -->
+          <section class="slide slide-bonds" data-title="La trama vincular" aria-labelledby="slide-title-5">
+            <div class="sheet-header">
+              <span class="stamp">Psicología Social · Pichon-Rivière</span>
+              <span class="page-num">Diapositiva 5 / 9</span>
+            </div>
+
+            <h2 id="slide-title-5">Dos redes que sostienen el encuentro</h2>
+
+            <div class="split-bonds">
+              <article class="bond-card bond-pichon">
+                <div class="bond-head">
+                  <span class="bond-badge">Teoría del Vínculo</span>
+                  <h3>Pichon-Rivière</h3>
+                </div>
+                <p class="bond-definition">
+                  El vínculo es una estructura compleja que incluye un sujeto, un objeto, su mutua interdependencia y procesos de comunicación y aprendizaje.
+                </p>
+                <div class="voice-bubble">
+                  Toda estructura vincular es bidireccional y se halla en constante movimiento y reestructuración.
+                </div>
+              </article>
+
+              <article class="bond-card bond-teresa">
+                <div class="bond-head">
+                  <span class="bond-badge">Entre pares</span>
+                  <h3>Vínculos simétricos</h3>
+                </div>
+                <ul class="clean-list">
+                  <li>Ayuda mutua en el tablón, humor y escucha entre iguales.</li>
+                  <li>Cuidado activo cuando alguien falta por salud.</li>
+                  <li>Lazos que trascienden: cenas, viajes, peñas y juegos de loba.</li>
+                </ul>
+                <div class="voice-bubble">
+                  "Ahí yo me siento escuchada y valorada principalmente... siento que, si yo no estoy, me extrañan."
+                  <cite class="voice-source">Entrevista N.° 4</cite>
+                </div>
+              </article>
+
+              <article class="bond-card bond-rosi">
+                <div class="bond-head">
+                  <span class="bond-badge">Con la coordinación</span>
+                  <h3>Vínculo asimétrico operativo</h3>
+                </div>
+                <ul class="clean-list">
+                  <li>Rosi Aquino como facilitadora y sostén del encuadre.</li>
+                  <li>Disponibilidad afectiva, trato equitativo y paciencia.</li>
+                  <li>Neutraliza el temor al error y a la brecha digital.</li>
+                </ul>
+                <div class="voice-bubble">
+                  "Rosi viene y te mira, te controla, te pregunta, te enseña... Está con vos, te escucha."
+                  <cite class="voice-source">Entrevista N.° 2</cite>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- SLIDE 6: APRENDER HACIENDO Y TAREA -->
+          <section class="slide slide-doing" data-title="Aprender haciendo" aria-labelledby="slide-title-6">
+            <div class="sheet-header">
+              <span class="stamp">Ander-Egg · Quiroga · Yuni y Urbano</span>
+              <span class="page-num">Diapositiva 6 / 9</span>
+            </div>
+
+            <h2 id="slide-title-6">La fotocopia es la excusa; <span class="highlight">el encuentro, el motor</span></h2>
+
+            <div class="slide-grid slide-grid-two">
+              <div class="slide-copy">
+                <div class="dialectic-pair">
+                  <div class="info-card">
+                    <strong>Tarea explícita</strong>
+                    <p>Memoria, sopas de letras, cálculo y herramientas digitales en el celular.</p>
+                  </div>
+                  <div class="info-card info-card-warm implicit-card" id="card-implicit">
+                    <div class="implicit-head">
+                      <strong>Tarea implícita</strong>
+                      <button type="button" class="btn-flap" id="btn-reveal-implicit" aria-expanded="false" aria-controls="implicit-body">
+                        📄 Destapar lo que ocurre
+                      </button>
+                    </div>
+                    <p class="implicit-body is-hidden" id="implicit-body">Risa compartida, cooperación horizontal y elaboración afectiva de la rutina.</p>
+                  </div>
+                </div>
+
+                <div class="field-callout">
+                  <strong>Matrices de aprendizaje:</strong> Se desarma el "ya no puedo" escolar para volver a aprender sin miedo al error.
+                </div>
+
+                <div class="voice-bubble">
+                  "Mientras hacemos lo de las actividades fotocopiadas, hablamos, nos reímos, comentamos cosas y también organizamos salidas."
+                  <cite class="voice-source">Entrevista N.° 4</cite>
+                </div>
+              </div>
+
+              <div class="slide-visual dual-svg">
+                <div class="illustration-card">
+                  <img src="assets/svg/celular-taller.svg?v=3" alt="Participante mayor usando el celular para buscar conceptos junto a su cartilla del taller">
+                </div>
+                <div class="illustration-card">
+                  <img src="assets/svg/sopa-letras.svg?v=3" alt="Dos compañeras mayores resolviendo juntas una sopa de letras en el tablón">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 7: PERTENENCIA, TRANSICIONES Y TENSIONES -->
+          <section class="slide slide-belonging" data-title="Pertenencia y tensiones" aria-labelledby="slide-title-7">
+            <div class="sheet-header">
+              <span class="stamp">Dinámica Grupal</span>
+              <span class="page-num">Diapositiva 7 / 9</span>
+            </div>
+
+            <h2 id="slide-title-7">Del "yo" aislado al <span class="highlight">"nosotros"</span> compartido</h2>
+
+            <div class="slide-grid slide-grid-two">
+              <div class="slide-copy">
+                <div class="cards-stack">
+                  <div class="info-card">
+                    <strong>Factor protector</strong>
+                    <p>Mitiga la soledad tras la jubilación o la viudez y ordena la semana con sentido.</p>
+                  </div>
+                  <div class="info-card">
+                    <strong>Transición de coordinación</strong>
+                    <p>El paso de un estilo lúdico previo a uno cognitivo se procesó por adaptación mutua.</p>
+                  </div>
+                  <div class="info-card">
+                    <strong>Pertenencia sobre el roce</strong>
+                    <p>Aun frente a desacuerdos personales, nadie abandona su mesa ni el espacio.</p>
+                  </div>
+                </div>
+
+                <div class="voice-bubble voice-warm">
+                  "Salir de mi estado de soledad. Este taller me da alegría."
+                  <cite class="voice-source">Encuesta N.° 23</cite>
+                </div>
+              </div>
+
+              <div class="slide-visual">
+                <div class="illustration-card">
+                  <img src="assets/svg/ronda-cartas.svg?v=3" alt="Ronda de encuentro entre participantes jugando cartas de Loba y compartiendo mate">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 8: REGISTRO VIVO (FOTOS Y VIDEO) -->
+          <section class="slide slide-media" data-title="El taller en imágenes" aria-labelledby="slide-title-8">
+            <div class="sheet-header">
+              <span class="stamp stamp-red">Registro de Campo</span>
+              <span class="page-num">Diapositiva 8 / 9</span>
+            </div>
+
+            <h2 id="slide-title-8">El taller en primera persona</h2>
+
+            <div class="media-layout">
+              <figure class="video-card">
+                <video id="workshop-video" controls preload="metadata" playsinline>
+                  <source src="assets/media/taller-dinamica.mp4" type="video/mp4">
+                  Tu navegador no admite reproducción de video.
+                </video>
+                <figcaption>Dinámica grupal en movimiento · Centro de Jubilados</figcaption>
+              </figure>
+
+              <div class="photo-grid" aria-label="Fotografías del taller">
+                <button type="button" class="photo-tile" data-src="assets/media/taller-ronda.jpg" data-caption="Ronda de encuentro y alegría">
+                  <img src="assets/media/taller-ronda.jpg" alt="Participantes sonriendo en ronda durante el taller">
+                  <span>Ronda y palabra</span>
+                </button>
+                <button type="button" class="photo-tile" data-src="assets/media/taller-aplausos.jpg" data-caption="Aplausos y juego compartido">
+                  <img src="assets/media/taller-aplausos.jpg" alt="Grupo aplaudiendo y riendo en actividad grupal">
+                  <span>Aplausos y juego</span>
+                </button>
+                <button type="button" class="photo-tile" data-src="assets/media/taller-grupo.jpg" data-caption="Escucha y participación colectiva">
+                  <img src="assets/media/taller-grupo.jpg" alt="Participantes en fila compartiendo consigna del taller">
+                  <span>Escucha grupal</span>
+                </button>
+                <button type="button" class="photo-tile" data-src="assets/media/taller-movimiento.jpg" data-caption="Vitalidad y complicidad en el salón">
+                  <img src="assets/media/taller-movimiento.jpg" alt="Participantes realizando dinámica corporal entre risas">
+                  <span>Vitalidad compartida</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 9: CONCLUSIONES Y DESAFÍOS -->
+          <section class="slide slide-closing" data-title="Conclusiones" aria-labelledby="slide-title-9">
+            <div class="sheet-header">
+              <span class="stamp">Conclusiones</span>
+              <span class="page-num">Diapositiva 9 / 9</span>
+            </div>
+
+            <h2 id="slide-title-9">Aprender y <span class="highlight">pertenecer toda la vida</span></h2>
+
+            <div class="closing-stage">
+              <div class="closing-main">
+                <blockquote class="closing-manifesto">
+                  "Puertas adentro, el taller funciona como un refugio afectivo y simbólico que restituye la autoestima y el deseo de proyectarse activamente."
+                </blockquote>
+
+                <div class="conclusion-grid">
+                  <article class="info-card closing-card closing-card-blue">
+                    <span class="closing-num">01 · Núcleo</span>
+                    <strong>Más allá de la memoria</strong>
+                    <p>Las actividades cognitivas son el puente; el verdadero sostén es la trama vincular y afectiva.</p>
+                  </article>
+                  <article class="info-card closing-card closing-card-green">
+                    <span class="closing-num">02 · Práctica</span>
+                    <strong>Pedagogía situada</strong>
+                    <p>Acompañar a personas mayores exige escucha, flexibilidad y revisión crítica del edadismo.</p>
+                  </article>
+                  <article class="info-card info-card-warm closing-card closing-card-warm">
+                    <span class="closing-num">03 · Desafío</span>
+                    <strong>Horizonte abierto</strong>
+                    <p>Cuidar las transiciones de coordinación, integrar más varones y llevar este buen trato a la comunidad.</p>
+                  </article>
+                </div>
+              </div>
+
+              <aside class="closing-visual">
+                <figure class="closing-keepsake">
+                  <div class="keepsake-art">
+                    <img src="assets/svg/tablon-mate.svg?v=3" alt="Grupo compartiendo mate y fotocopias alrededor del tablón">
+                  </div>
+                  <figcaption>Viernes de mate, escucha y encuentro</figcaption>
+                  <div class="closing-stamp-wrap" aria-hidden="true">
+                    <span class="closing-confetti">
+                      <i></i><i></i><i></i><i></i><i></i><i></i>
+                    </span>
+                    <span class="closing-stamp">Seminario 2025 · Reconquista</span>
+                  </div>
+                </figure>
+              </aside>
+            </div>
+
+            <div class="closing-actions">
+              <button type="button" class="btn-deck btn-deck-warm" id="btn-restart-deck">↺ Volver al inicio</button>
+            </div>
+          </section>
+
+        </div>
+      </article>
+    </main>
+
+    <!-- Controles inferiores -->
+    <footer class="deck-controls" aria-label="Navegación entre diapositivas">
+      <button type="button" class="btn-nav" id="btn-prev" disabled>← Anterior</button>
+      <span class="deck-hint" id="deck-hint">Portada</span>
+      <button type="button" class="btn-nav btn-nav-next" id="btn-next">Siguiente →</button>
+    </footer>
+  </div>
+
+  <!-- Modal índice de diapositivas -->
+  <div class="modal-backdrop is-hidden" id="overview-modal" role="dialog" aria-modal="true" aria-labelledby="overview-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="overview-title">Índice de la presentación</h3>
+        <button type="button" class="chip-btn" id="btn-close-overview" aria-label="Cerrar índice">✕</button>
+      </div>
+      <div class="overview-list" id="overview-list"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox para ampliar fotografías -->
+  <div class="modal-backdrop is-hidden" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-card">
+      <button type="button" class="chip-btn lightbox-close" id="btn-close-lightbox" aria-label="Cerrar foto">✕</button>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="audio-fx.js?v=3"></script>
+  <script src="presentacion.js?v=6"></script>
+</body>
+</html>

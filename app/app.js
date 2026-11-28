@@ -39,15 +39,25 @@
   let dodgeAttempts = 0;
   let fillTimer = null;
   let prevFoundCount = 0;
-  let soundEnabled = true;
-  let audioCtx = null;
+  let couponStamped = false;
+
+  const peekState = {
+    movedDistance: 0,
+    lastX: null,
+    lastY: null,
+    hintShown: false,
+    suppressNextClick: false
+  };
 
   const metaLabel = document.getElementById("meta-label");
   const btnSound = document.getElementById("btn-sound");
   const dots = Array.from(document.querySelectorAll("#progress-dots .dot"));
   const paperSheet = document.querySelector(".paper-sheet");
 
+  const photocopyBox = document.getElementById("photocopy-box");
   const blurContainer = document.getElementById("blur-container");
+  const sharpPeephole = document.getElementById("sharp-peephole");
+  const tapHint1 = document.getElementById("tap-hint-1");
   const wordGridEl = document.getElementById("word-grid");
   const wordChips = Array.from(document.querySelectorAll(".word-chip"));
   const wordProgress = document.getElementById("word-progress");
@@ -80,6 +90,11 @@
   const reflectionButtons = Array.from(document.querySelectorAll(".btn-reflection"));
   const reflectionReply = document.getElementById("reflection-reply");
   const closureReveal = document.getElementById("closure-reveal");
+  const keepsakeCoupon = document.getElementById("keepsake-coupon");
+  const closureQuote = document.getElementById("closure-quote");
+  const btnStampCoupon = document.getElementById("btn-stamp-coupon");
+  const btnCopyQuote = document.getElementById("btn-copy-quote");
+  const couponStatus = document.getElementById("coupon-status");
 
   function vibrate(pattern) {
     if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
@@ -87,54 +102,8 @@
     }
   }
 
-  function getAudioContext() {
-    if (!soundEnabled || typeof window === "undefined") return null;
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return null;
-    if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-    return audioCtx;
-  }
-
-  function playTone(freq, duration, { type = "sine", gain = 0.06, delay = 0, endFreq = null } = {}) {
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const start = ctx.currentTime + delay;
-    const osc = ctx.createOscillator();
-    const vol = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, start);
-    if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, start + duration);
-    vol.gain.setValueAtTime(0.0001, start);
-    vol.gain.linearRampToValueAtTime(gain, start + 0.01);
-    vol.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-    osc.connect(vol);
-    vol.connect(ctx.destination);
-    osc.start(start);
-    osc.stop(start + duration + 0.02);
-  }
-
   function playSound(kind) {
-    if (!soundEnabled) return;
-    if (kind === "tap") {
-      playTone(520, 0.045, { gain: 0.04, endFreq: 380 });
-    } else if (kind === "type") {
-      playTone(640, 0.03, { gain: 0.028, endFreq: 540 });
-    } else if (kind === "page") {
-      playTone(330, 0.08, { gain: 0.04, endFreq: 440 });
-    } else if (kind === "error") {
-      playTone(230, 0.14, { type: "triangle", gain: 0.055, endFreq: 155 });
-    } else if (kind === "focus") {
-      playTone(280, 0.52, { gain: 0.045, endFreq: 560 });
-      playTone(659.25, 0.16, { gain: 0.055, delay: 0.45 });
-    } else if (kind === "word") {
-      playTone(523.25, 0.09, { gain: 0.055 });
-      playTone(659.25, 0.14, { gain: 0.055, delay: 0.07 });
-    } else if (kind === "success") {
-      playTone(523.25, 0.09, { gain: 0.055 });
-      playTone(659.25, 0.09, { gain: 0.055, delay: 0.07 });
-      playTone(783.99, 0.18, { gain: 0.06, delay: 0.14 });
-    }
+    window.TallerAudio?.play(kind);
   }
 
   function showScreen(index) {
@@ -198,6 +167,52 @@
     wordProgress.classList.toggle("is-complete", foundCount === TARGET_WORDS.length);
   }
 
+  function syncPeepholeLayer() {
+    if (!sharpPeephole) return;
+    sharpPeephole.innerHTML = "";
+    const clone = blurContainer.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.classList.remove("blur-target");
+    clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    sharpPeephole.appendChild(clone);
+  }
+
+  function updateLensPosition(clientX, clientY, { trackMove = true } = {}) {
+    if (glassesOn || !photocopyBox) return;
+    const rect = photocopyBox.getBoundingClientRect();
+    const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+    const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+    photocopyBox.style.setProperty("--lens-x", `${Math.round(x)}px`);
+    photocopyBox.style.setProperty("--lens-y", `${Math.round(y)}px`);
+    if (sharpPeephole) {
+      // `.sharp-peephole` tiene inset: 12px, compensar el origen para alinear 1:1 con #blur-container
+      sharpPeephole.style.setProperty("--lens-x", `${Math.round(x - 12)}px`);
+      sharpPeephole.style.setProperty("--lens-y", `${Math.round(y - 12)}px`);
+    }
+    photocopyBox.classList.add("is-peeking");
+
+    if (trackMove && peekState.lastX !== null) {
+      peekState.movedDistance += Math.hypot(x - peekState.lastX, y - peekState.lastY);
+      if (peekState.movedDistance > 16) {
+        peekState.suppressNextClick = true;
+      }
+      if (peekState.movedDistance > 36 && !peekState.hintShown) {
+        peekState.hintShown = true;
+        btnGlasses.classList.remove("is-hidden");
+        squintFeedback.textContent = "Apenas se distingue por partes... mejor pedirle los lentes a Lucas.";
+      }
+    }
+    peekState.lastX = x;
+    peekState.lastY = y;
+  }
+
+  function clearLensHover() {
+    if (!photocopyBox) return;
+    photocopyBox.classList.remove("is-peeking");
+    peekState.lastX = null;
+    peekState.lastY = null;
+  }
+
   function buildWordGrid() {
     wordGridEl.innerHTML = "";
     gridCells = WORD_GRID_ROWS.map((row) =>
@@ -209,6 +224,10 @@
         cell.setAttribute("aria-label", `Letra ${letter}`);
         cell.addEventListener("click", () => {
           if (!glassesOn) {
+            if (peekState.suppressNextClick) {
+              peekState.suppressNextClick = false;
+              return;
+            }
             btnGlasses.classList.remove("is-hidden");
             openBlurPopup();
             return;
@@ -221,15 +240,18 @@
         return cell;
       })
     );
+    syncPeepholeLayer();
   }
 
   function putOnGlasses() {
     if (glassesOn) return;
     glassesOn = true;
     playSound("focus");
-    blurContainer.classList.add("is-clear");
+    photocopyBox.classList.remove("is-peeking");
+    photocopyBox.classList.add("is-clear");
+    tapHint1.classList.add("is-hidden");
     squintFeedback.textContent = "¡Ahora sí! Ya podés marcar las letras con Lucas.";
-    squintFeedback.style.color = "#2c6e49";
+    squintFeedback.style.color = "#2d6a4f";
     btnGlasses.classList.add("is-hidden");
     lucasChat.classList.remove("is-hidden");
     note1.classList.remove("is-hidden");
@@ -351,8 +373,21 @@
     rosiHelped = false;
     dodgeAttempts = 0;
     prevFoundCount = 0;
+    couponStamped = false;
+    peekState.movedDistance = 0;
+    peekState.lastX = null;
+    peekState.lastY = null;
+    peekState.hintShown = false;
+    peekState.suppressNextClick = false;
 
-    blurContainer.classList.remove("is-clear");
+    photocopyBox.classList.remove("is-clear", "is-peeking");
+    photocopyBox.style.removeProperty("--lens-x");
+    photocopyBox.style.removeProperty("--lens-y");
+    if (sharpPeephole) {
+      sharpPeephole.style.removeProperty("--lens-x");
+      sharpPeephole.style.removeProperty("--lens-y");
+    }
+    tapHint1.classList.remove("is-hidden");
     squintFeedback.textContent = "";
     squintFeedback.style.color = "";
     closeBlurPopup();
@@ -390,32 +425,131 @@
     });
     reflectionReply.classList.add("is-hidden");
     reflectionReply.textContent = "";
+    keepsakeCoupon.classList.remove("is-stamped");
+    btnStampCoupon.classList.remove("is-stamped");
+    btnStampCoupon.setAttribute("aria-pressed", "false");
+    btnStampCoupon.textContent = "🔖 Estampar ficha del taller";
+    couponStatus.textContent = "";
     closureReveal.classList.add("is-hidden");
 
     showScreen(0);
   }
 
+  function stampKeepsakeCoupon() {
+    if (couponStamped) {
+      playSound("stamp");
+      return;
+    }
+    couponStamped = true;
+    vibrate(25);
+    playSound("stamp");
+    keepsakeCoupon.classList.add("is-stamped");
+    btnStampCoupon.classList.add("is-stamped");
+    btnStampCoupon.setAttribute("aria-pressed", "true");
+    btnStampCoupon.textContent = "✓ Ficha estampada";
+    couponStatus.textContent = "Ficha sellada. ¡Gracias por compartir el taller!";
+  }
+
+  function copyClosureQuote() {
+    const text = closureQuote.textContent.replace(/\s+/g, " ").trim();
+    const finish = (ok) => {
+      playSound("tap");
+      if (ok) {
+        couponStatus.textContent = "¡Frase copiada al portapapeles!";
+        return;
+      }
+      selectQuoteText();
+      couponStatus.textContent = "¡Frase seleccionada! Usá Copiar para guardarla.";
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(() => finish(true)).catch(() => fallbackCopy(text, finish));
+      return;
+    }
+    fallbackCopy(text, finish);
+  }
+
+  function selectQuoteText() {
+    try {
+      const sel = window.getSelection?.();
+      if (!sel) return;
+      const range = document.createRange();
+      range.selectNodeContents(closureQuote);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch {
+      // Ignorar si la selección no está disponible
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "0";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      area.setSelectionRange(0, text.length);
+      const copied = document.execCommand("copy");
+      area.remove();
+      cb(copied);
+    } catch {
+      cb(false);
+    }
+  }
+
   // Eventos
-  btnSound.addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
-    btnSound.textContent = soundEnabled ? "🔊" : "🔇";
-    btnSound.setAttribute("aria-pressed", String(!soundEnabled));
-    btnSound.setAttribute("aria-label", soundEnabled ? "Silenciar sonidos" : "Activar sonidos");
-    btnSound.title = soundEnabled ? "Sonidos activados" : "Sonidos silenciados";
-    if (soundEnabled) playSound("tap");
-  });
+  window.TallerAudio?.bindToggleButton(btnSound, { toggleEffect: "tap" });
 
   document.getElementById("btn-start").addEventListener("click", () => {
     playSound("page");
     showScreen(1);
   });
+
+  photocopyBox.addEventListener("pointerdown", (event) => {
+    if (glassesOn) return;
+    peekState.movedDistance = 0;
+    peekState.suppressNextClick = false;
+    peekState.lastX = null;
+    peekState.lastY = null;
+    updateLensPosition(event.clientX, event.clientY, { trackMove: false });
+  });
+  photocopyBox.addEventListener("pointermove", (event) => {
+    if (glassesOn) return;
+    updateLensPosition(event.clientX, event.clientY, { trackMove: true });
+  });
+  photocopyBox.addEventListener("touchstart", (event) => {
+    if (glassesOn || !event.touches[0]) return;
+    peekState.movedDistance = 0;
+    peekState.suppressNextClick = false;
+    peekState.lastX = null;
+    peekState.lastY = null;
+    updateLensPosition(event.touches[0].clientX, event.touches[0].clientY, { trackMove: false });
+  }, { passive: true });
+  photocopyBox.addEventListener("touchmove", (event) => {
+    if (glassesOn || !event.touches[0]) return;
+    updateLensPosition(event.touches[0].clientX, event.touches[0].clientY, { trackMove: true });
+  }, { passive: true });
+  photocopyBox.addEventListener("pointerleave", clearLensHover);
+
   blurContainer.addEventListener("click", (event) => {
     if (!glassesOn && !event.target.closest(".word-cell")) {
+      if (peekState.suppressNextClick) {
+        peekState.suppressNextClick = false;
+        return;
+      }
       btnGlasses.classList.remove("is-hidden");
       openBlurPopup();
     }
   });
-  btnCloseBlurPopup.addEventListener("click", closeBlurPopup);
+  btnCloseBlurPopup.addEventListener("click", () => {
+    playSound("tap");
+    closeBlurPopup();
+  });
   blurPopup.addEventListener("click", (event) => {
     if (event.target === blurPopup) closeBlurPopup();
   });
@@ -476,6 +610,9 @@
       closureReveal.classList.remove("is-hidden");
     });
   });
+
+  btnStampCoupon.addEventListener("click", stampKeepsakeCoupon);
+  btnCopyQuote.addEventListener("click", copyClosureQuote);
 
   document.getElementById("btn-restart").addEventListener("click", () => {
     playSound("page");

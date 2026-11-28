@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cuadernillo Virtual — Ejercitando la mente</title>
-  <meta name="theme-color" content="#d7c3a5">
+  <meta name="theme-color" content="#d7be9e">
   <meta property="og:title" content="Cuadernillo Virtual — Ejercitando la mente">
   <meta property="og:description" content="Experiencia interactiva del taller Ejercitando la mente · Centro de Jubilados y Pensionados de Reconquista.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%23faf6ec' stroke='%23c25934' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='1.3' fill='%23b9b09d'/%3E%3Ccircle cx='9' cy='16' r='1.3' fill='%23b9b09d'/%3E%3Ccircle cx='9' cy='22' r='1.3' fill='%23b9b09d'/%3E%3Cline x1='13' y1='10' x2='23' y2='10' stroke='%231e4b7a' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='13' y1='16' x2='23' y2='16' stroke='%234e5652' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='13' y1='22' x2='20' y2='22' stroke='%234e5652' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%23fbf8ef' stroke='%23c55836' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='1.3' fill='%23b9a88e'/%3E%3Ccircle cx='9' cy='16' r='1.3' fill='%23b9a88e'/%3E%3Ccircle cx='9' cy='22' r='1.3' fill='%23b9a88e'/%3E%3Cline x1='13' y1='10' x2='23' y2='10' stroke='%231f4e79' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='13' y1='16' x2='23' y2='16' stroke='%23524a42' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='13' y1='22' x2='20' y2='22' stroke='%23524a42' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <main class="app-shell">
@@ -59,7 +59,7 @@
             Te llevaste una fotocopia del taller a casa. Intentá buscar las palabras escondidas.
           </p>
 
-          <div class="photocopy-box">
+          <div class="photocopy-box" id="photocopy-box">
             <div id="blur-container" class="blur-target">
               <div class="word-grid" id="word-grid" role="grid" aria-label="Sopa de letras"></div>
               <div class="word-hints">
@@ -70,7 +70,10 @@
               </div>
               <p class="word-progress" id="word-progress" aria-live="polite">Encontradas: 0 / 4</p>
             </div>
+            <div class="sharp-peephole" id="sharp-peephole" aria-hidden="true"></div>
+            <div class="squint-lens" id="squint-lens" aria-hidden="true"></div>
           </div>
+          <p class="tap-hint" id="tap-hint-1">Pasá el dedo por la hoja para intentar enfocar, o tocala para pedir ayuda</p>
 
           <p class="squint-feedback" id="squint-feedback" aria-live="polite"></p>
 
@@ -216,8 +219,23 @@
           </div>
 
           <div class="closure-reveal is-hidden" id="closure-reveal">
-            <div class="quote-box">
-              "Lo que te salvó en estas actividades no fue tu agilidad mental: <strong>fue Lucas, fue Teresa y fue Rosi</strong>. El taller cognitivo es solo la excusa; el verdadero motor es la <span class="highlight">trama vincular</span>."
+            <div class="keepsake-coupon" id="keepsake-coupon">
+              <div class="coupon-perforation">
+                <span>✂ Ficha para guardar</span>
+                <span class="coupon-seal" id="coupon-seal" aria-hidden="true">Participaste · 16 hs</span>
+              </div>
+              <blockquote class="coupon-quote" id="closure-quote">
+                "Lo que te salvó en estas actividades no fue tu agilidad mental: <strong>fue Lucas, fue Teresa y fue Rosi</strong>. El taller cognitivo es solo la excusa; el verdadero motor es la <span class="highlight">trama vincular</span>."
+              </blockquote>
+              <div class="coupon-actions">
+                <button type="button" class="btn-coupon btn-coupon-stamp" id="btn-stamp-coupon" aria-pressed="false">
+                  🔖 Estampar ficha del taller
+                </button>
+                <button type="button" class="btn-coupon btn-coupon-copy" id="btn-copy-quote">
+                  📋 Copiar frase
+                </button>
+              </div>
+              <p class="coupon-status" id="coupon-status" aria-live="polite"></p>
             </div>
 
             <div class="stats-grid" aria-label="Datos de la encuesta a 23 participantes">
@@ -241,6 +259,10 @@
               <span class="theory-tag">Educación No Formal</span>
               <span class="theory-tag">Vínculo (Pichon-Rivière)</span>
             </div>
+
+            <a class="btn btn-next btn-presentation" href="presentacion.html">
+              🖥️ Ver presentación del seminario →
+            </a>
           </div>
 
           <button type="button" class="btn btn-prev" data-prev="3">← Hoja anterior</button>
@@ -268,6 +290,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=12"></script>
+  <script src="audio-fx.js?v=3"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

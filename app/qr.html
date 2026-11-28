@@ -4,87 +4,303 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Código QR — Presentación "Ejercitando la mente"</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%23faf6ec' stroke='%23c25934' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='1.3' fill='%23b9b09d'/%3E%3Ccircle cx='9' cy='16' r='1.3' fill='%23b9b09d'/%3E%3Ccircle cx='9' cy='22' r='1.3' fill='%23b9b09d'/%3E%3Cline x1='13' y1='10' x2='23' y2='10' stroke='%231e4b7a' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='13' y1='16' x2='23' y2='16' stroke='%234e5652' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='13' y1='22' x2='20' y2='22' stroke='%234e5652' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#d7be9e">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%23fbf8ef' stroke='%23c55836' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='1.3' fill='%23b9a88e'/%3E%3Ccircle cx='9' cy='16' r='1.3' fill='%23b9a88e'/%3E%3Ccircle cx='9' cy='22' r='1.3' fill='%23b9a88e'/%3E%3Cline x1='13' y1='10' x2='23' y2='10' stroke='%231f4e79' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='13' y1='16' x2='23' y2='16' stroke='%23524a42' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='13' y1='22' x2='20' y2='22' stroke='%23524a42' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
+    :root {
+      --table-bg: #d7be9e;
+      --table-grain: rgba(110, 74, 42, 0.085);
+      --paper: #fbf8ef;
+      --paper-edge: #e2d5be;
+      --ink: #24211d;
+      --ink-soft: #524a42;
+      --stamp-blue: #1f4e79;
+      --accent-warm: #c55836;
+      --accent-warm-dark: #a34427;
+      --accent-green: #2d6a4f;
+      --accent-green-dark: #22523c;
+      --shadow-sheet: 0 14px 36px rgba(45, 31, 18, 0.18), 0 3px 8px rgba(45, 31, 18, 0.11);
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100dvh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #faf6ec;
-      color: #1e2321;
+      background-color: var(--table-bg);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 38px,
+          var(--table-grain) 38px,
+          var(--table-grain) 40px
+        ),
+        radial-gradient(circle at 20% 15%, rgba(255, 250, 240, 0.42), transparent 55%);
+      color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
     }
+
+    :focus-visible {
+      outline: 2.5px solid var(--stamp-blue);
+      outline-offset: 2px;
+    }
+
     .slide-card {
+      position: relative;
       width: 100%;
       max-width: 720px;
-      background: #ffffff;
-      border: 2px solid #dfd5c2;
-      border-radius: 16px;
-      padding: 32px 28px;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(36, 33, 29, 0.03) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(235, 224, 204, 0.3) 100%);
+      background-size: 16px 16px, 100% 100%;
+      border: 1px solid var(--paper-edge);
+      border-radius: 8px;
+      padding: 32px 28px 28px 36px;
       text-align: center;
-      box-shadow: 0 14px 36px rgba(40, 30, 15, 0.12);
+      box-shadow: var(--shadow-sheet);
+      animation: sheetIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    @keyframes sheetIn {
+      from {
+        opacity: 0.5;
+        transform: translateY(10px) rotate(-0.35deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    .slide-card::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 26px;
+      bottom: 26px;
+      width: 8px;
+      background-image: radial-gradient(circle, rgba(154, 128, 96, 0.42) 3.2px, transparent 3.6px);
+      background-size: 8px 54px;
+      background-repeat: repeat-y;
+      pointer-events: none;
+    }
+
+    .stamp {
+      display: inline-block;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--stamp-blue);
+      border: 1.5px solid var(--stamp-blue);
+      padding: 3px 9px;
+      border-radius: 3px;
+      transform: rotate(-1.2deg);
+      margin-bottom: 12px;
+      opacity: 0.92;
+    }
+
     h1 {
-      font-family: "Georgia", serif;
-      font-size: 2rem;
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: clamp(1.42rem, 3.6vw, 2.05rem);
       margin: 0 0 8px;
     }
+
     .subtitle {
-      font-size: 1.1rem;
-      color: #4e5652;
-      margin: 0 0 24px;
+      font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+      color: var(--ink-soft);
+      margin: 0 0 22px;
     }
+
     .qr-frame {
       display: inline-flex;
-      padding: 18px;
-      background: #fff;
-      border: 2px dashed #c25934;
+      max-width: 100%;
+      padding: 20px;
+      background: #fffdf8;
+      border: 2px dashed var(--accent-warm);
       border-radius: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 0 12px rgba(45, 31, 18, 0.04);
     }
+
+    .qr-fallback-url {
+      margin: 0 auto 18px;
+      padding: 6px 12px;
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      background: #f4ede0;
+      border: 1px solid #d8cbb5;
+      border-radius: 8px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--stamp-blue);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    #qrcode canvas,
+    #qrcode img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: 7px;
+      border: 1.5px solid transparent;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.14s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:active {
+      transform: translateY(2px);
+    }
+
+    .nav-btn-cuadernillo {
+      background: var(--accent-warm);
+      border-color: var(--accent-warm-dark);
+      color: #fff;
+      box-shadow: 0 3px 0 #8a361d, 0 5px 12px rgba(197, 88, 54, 0.22);
+    }
+
+    .nav-btn-cuadernillo:hover {
+      background: var(--accent-warm-dark);
+    }
+
+    .nav-btn-cuadernillo:active {
+      box-shadow: 0 1px 0 #8a361d;
+    }
+
+    .nav-btn-presentacion {
+      background: var(--accent-green);
+      border-color: var(--accent-green-dark);
+      color: #fff;
+      box-shadow: 0 3px 0 #193e2d, 0 5px 12px rgba(45, 106, 79, 0.22);
+    }
+
+    .nav-btn-presentacion:hover {
+      background: var(--accent-green-dark);
+    }
+
+    .nav-btn-presentacion:active {
+      box-shadow: 0 1px 0 #193e2d;
+    }
+
     .controls {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
-      border-top: 1px solid #ece5d5;
+      border-top: 1.5px dashed #c7b89f;
       padding-top: 18px;
     }
+
     input[type="url"] {
-      flex: 1 1 280px;
+      flex: 1 1 260px;
+      min-width: 0;
       padding: 10px 12px;
-      border: 1px solid #cfc4ae;
-      border-radius: 8px;
+      border: 1.5px solid #cfc0a8;
+      border-radius: 7px;
+      background: #fffdf8;
       font-size: 0.95rem;
+      color: var(--ink);
     }
+
     button {
       padding: 10px 18px;
-      border: none;
-      border-radius: 8px;
-      background: #c25934;
-      color: #fff;
+      border: 1.5px solid #bfa988;
+      border-radius: 7px;
+      background: #efe6d5;
+      color: var(--ink);
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 3px 0 #bfa988, 0 4px 10px rgba(45, 31, 18, 0.08);
+      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.14s ease;
     }
-    button:hover { background: #9e4323; }
+
+    button:hover {
+      background: #e7dbc5;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #bfa988;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .slide-card { padding: 22px 16px 20px 26px; }
+      .slide-card::before { left: 6px; }
+      .quick-links { flex-direction: column; }
+      .nav-btn, button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     @media print {
-      .controls { display: none; }
+      .controls,
+      .quick-links { display: none; }
       body { background: #fff; }
-      .slide-card { box-shadow: none; border: none; }
+      .slide-card { box-shadow: none; border: none; background: #fff; }
+      .slide-card::before { display: none; }
+      .qr-fallback-url { background: #fff; border-color: #999; color: #111; }
     }
   </style>
 </head>
 <body>
   <main class="slide-card">
+    <span class="stamp">Seminario Final · Reconquista</span>
     <h1>Escaneá para abrir el cuadernillo</h1>
     <p class="subtitle">Taller "Ejercitando la mente" · Centro de Jubilados de Reconquista</p>
 
     <div class="qr-frame">
       <div id="qrcode" aria-label="Código QR de acceso"></div>
+    </div>
+
+    <p class="qr-fallback-url" id="qr-fallback-url"></p>
+
+    <div class="quick-links" aria-label="Accesos directos">
+      <a class="nav-btn nav-btn-cuadernillo" href="index.html">
+        📄 Ir al cuadernillo
+      </a>
+      <a class="nav-btn nav-btn-presentacion" href="presentacion.html">
+        🖥️ Ir a la presentación
+      </a>
     </div>
 
     <div class="controls">
@@ -96,11 +312,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
     const qrContainer = document.getElementById("qrcode");
+    const qrFallbackUrl = document.getElementById("qr-fallback-url");
     const urlInput = document.getElementById("url-input");
-    const defaultUrl = window.location.origin + "/index.html";
+    const defaultUrl = new URL("index.html", window.location.href).href;
 
     function renderQR(targetUrl) {
       qrContainer.innerHTML = "";
+      qrFallbackUrl.textContent = targetUrl;
       if (typeof QRCode === "undefined") {
         qrContainer.textContent = "Conectate a internet para generar la imagen QR.";
         return;
@@ -109,18 +327,23 @@
         text: targetUrl,
         width: 260,
         height: 260,
-        colorDark: "#1e2321",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.M
+        colorDark: "#24211d",
+        colorLight: "#fffdf8",
+        correctLevel: QRCode.CorrectLevel.H
       });
     }
 
     urlInput.value = defaultUrl;
     renderQR(defaultUrl);
 
-    document.getElementById("btn-update").addEventListener("click", () => {
+    function applyUrlUpdate() {
       const val = urlInput.value.trim();
       if (val) renderQR(val);
+    }
+
+    document.getElementById("btn-update").addEventListener("click", applyUrlUpdate);
+    urlInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") applyUrlUpdate();
     });
   </script>
 </body>
