@@ -32,6 +32,8 @@
       btnBold.setAttribute("aria-pressed", String(isBold));
       btnBold.title = isBold ? "Desactivar letra más gruesa" : "Activar letra más gruesa";
     }
+
+    window.dispatchEvent(new CustomEvent("taller:fontchange"));
   }
 
   function saveSettings() {

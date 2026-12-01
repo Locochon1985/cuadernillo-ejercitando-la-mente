@@ -1,7 +1,7 @@
 (() => {
   const slides = Array.from(document.querySelectorAll(".slide"));
-  const deckShell = document.getElementById("deck-shell");
   const deckSheet = document.getElementById("deck-sheet");
+  const deckInner = deckSheet.querySelector(".deck-inner");
   const slideCounter = document.getElementById("slide-counter");
   const slideDotsEl = document.getElementById("slide-dots");
   const deckHint = document.getElementById("deck-hint");
@@ -110,6 +110,20 @@
     if (window.location.hash !== `#slide-${clamped + 1}`) {
       history.replaceState(null, "", `#slide-${clamped + 1}`);
     }
+
+    requestAnimationFrame(fitActiveSlide);
+  }
+
+  function fitActiveSlide() {
+    const activeSlide = slides[currentIndex];
+    if (!activeSlide || !deckInner) return;
+    activeSlide.style.zoom = "";
+    const available = deckInner.clientHeight;
+    const needed = activeSlide.scrollHeight;
+    if (available > 0 && needed > available) {
+      const ratio = Math.max(0.55, (available - 2) / needed);
+      activeSlide.style.zoom = String(Number(ratio.toFixed(3)));
+    }
   }
 
   function openOverview() {
@@ -142,10 +156,10 @@
 
   function toggleFullscreen() {
     playEffect("toggle");
-    if (!document.fullscreenElement) {
-      deckShell.requestFullscreen?.().catch(() => {});
-    } else {
+    if (document.fullscreenElement) {
       document.exitFullscreen?.().catch(() => {});
+    } else {
+      document.documentElement.requestFullscreen?.().catch(() => {});
     }
   }
 
@@ -153,6 +167,7 @@
     const active = Boolean(document.fullscreenElement);
     btnFullscreen.setAttribute("aria-pressed", String(active));
     btnFullscreen.textContent = active ? "✕ Salir" : "⛶ Ampliar";
+    requestAnimationFrame(fitActiveSlide);
   });
 
   btnPrev.addEventListener("click", () => goToSlide(currentIndex - 1));
@@ -183,11 +198,11 @@
 
   btnFullscreen.addEventListener("click", toggleFullscreen);
 
-  document.querySelectorAll(".photo-tile").forEach((tile) => {
+  for (const tile of document.querySelectorAll(".photo-tile")) {
     tile.addEventListener("click", () => {
       openLightbox(tile.dataset.src, tile.dataset.caption || "");
     });
-  });
+  }
 
   btnCloseLightbox.addEventListener("click", closeLightbox);
   lightboxModal.addEventListener("click", (event) => {
@@ -247,6 +262,9 @@
 
   buildNavigation();
   goToSlide(getInitialSlideIndex(), { silent: true });
+
+  window.addEventListener("resize", () => requestAnimationFrame(fitActiveSlide));
+  window.addEventListener("taller:fontchange", () => requestAnimationFrame(fitActiveSlide));
 
   window.addEventListener("hashchange", () => {
     const idx = getInitialSlideIndex();
