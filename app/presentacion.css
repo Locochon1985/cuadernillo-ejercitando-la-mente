@@ -86,6 +86,13 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+.font-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .topbar-progress {
@@ -96,7 +103,7 @@ body {
 
 .slide-counter {
   font-family: "Courier New", Courier, monospace;
-  font-size: 0.82rem;
+  font-size: 13px;
   font-weight: 700;
   color: #3d2e1e;
 }
@@ -154,7 +161,7 @@ body {
   background: #fbf8ef;
   color: #3d2e1e;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.8rem;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -163,7 +170,7 @@ body {
 }
 
 .chip-link:hover,
-.chip-btn:hover {
+.chip-btn:hover:not(:disabled) {
   background: #fffdf8;
   transform: translateY(-1px);
   border-color: #a99270;
@@ -171,15 +178,43 @@ body {
 }
 
 .chip-link:active,
-.chip-btn:active {
+.chip-btn:active:not(:disabled) {
   transform: translateY(1px);
   box-shadow: 0 1px 0 #b8a280;
+}
+
+.chip-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .chip-btn[aria-pressed="true"] {
   background: #efe6d5;
   border-color: var(--accent-warm);
   box-shadow: inset 0 1px 2px rgba(45, 31, 18, 0.12), 0 1px 0 var(--accent-warm-dark);
+}
+
+.btn-font-bold {
+  font-weight: 900;
+  min-width: 30px;
+  justify-content: center;
+}
+
+html.is-bold-text .deck-sheet,
+html.is-bold-text .deck-sheet p,
+html.is-bold-text .deck-sheet li,
+html.is-bold-text .deck-sheet span,
+html.is-bold-text .deck-sheet div,
+html.is-bold-text .deck-sheet blockquote {
+  font-weight: 700;
+}
+
+html.is-bold-text .deck-sheet h1,
+html.is-bold-text .deck-sheet h2,
+html.is-bold-text .deck-sheet h3,
+html.is-bold-text .deck-sheet strong,
+html.is-bold-text .deck-sheet .stat-big {
+  font-weight: 800;
 }
 
 .deck-stage {

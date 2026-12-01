@@ -16,6 +16,12 @@
     <div class="top-meta" aria-label="Progreso del cuadernillo">
       <span id="meta-label">Cuadernillo N.° 1 · Reconquista</span>
       <div class="meta-right">
+        <a class="btn-top-chip" href="qr.html" title="Ir a la pantalla del código QR" aria-label="Ir al código QR">📱 QR</a>
+        <div class="font-controls" role="group" aria-label="Tamaño y grosor de letra">
+          <button type="button" class="btn-top-chip" id="btn-font-dec" aria-label="Reducir tamaño de letra" title="Reducir letra">-</button>
+          <button type="button" class="btn-top-chip" id="btn-font-inc" aria-label="Aumentar tamaño de letra" title="Aumentar letra">+</button>
+          <button type="button" class="btn-top-chip btn-font-bold" id="btn-font-bold" aria-label="Letra más gruesa" aria-pressed="false" title="Letra más gruesa">N</button>
+        </div>
         <button type="button" class="btn-sound" id="btn-sound" aria-label="Silenciar sonidos" aria-pressed="false" title="Sonidos activados">🔊</button>
         <div class="progress-dots" id="progress-dots" aria-hidden="true">
           <span class="dot is-current"></span>
@@ -291,6 +297,7 @@
   </div>
 
   <script src="audio-fx.js?v=3"></script>
+  <script src="font-controls.js?v=1"></script>
   <script src="app.js?v=16"></script>
 </body>
 </html>

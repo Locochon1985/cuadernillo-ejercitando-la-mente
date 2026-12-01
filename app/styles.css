@@ -78,10 +78,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin-bottom: 10px;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.78rem;
+  font-size: 12.5px;
   font-weight: 600;
   color: #3d2e1e;
 }
@@ -89,38 +90,70 @@ body {
 .meta-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.btn-sound {
+.font-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-sound,
+.btn-top-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   background: #fbf8ef;
   border: 1.5px solid #c6b394;
   border-radius: 6px;
-  padding: 4px 10px;
-  font-size: 0.86rem;
+  padding: 4px 8px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
   line-height: 1.3;
+  text-decoration: none;
   cursor: pointer;
   color: #3d2e1e;
   box-shadow: 0 2px 0 #c6b394, 0 3px 6px rgba(45, 31, 18, 0.08);
   transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.14s ease, opacity 0.16s ease;
 }
 
-.btn-sound:hover {
+.btn-sound:hover,
+.btn-top-chip:hover:not(:disabled) {
   background: #fffdf8;
   transform: translateY(-1px);
   box-shadow: 0 3px 0 #b8a280, 0 5px 10px rgba(45, 31, 18, 0.12);
 }
 
-.btn-sound:active {
+.btn-sound:active,
+.btn-top-chip:active:not(:disabled) {
   transform: translateY(1px);
   box-shadow: 0 1px 0 #b8a280;
 }
 
-.btn-sound[aria-pressed="true"] {
-  opacity: 0.72;
+.btn-top-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-sound[aria-pressed="true"],
+.btn-top-chip[aria-pressed="true"] {
   background: #efe6d5;
   border-color: var(--accent-warm);
   box-shadow: inset 0 1px 2px rgba(45, 31, 18, 0.12), 0 1px 0 var(--accent-warm-dark);
+}
+
+.btn-sound[aria-pressed="true"] {
+  opacity: 0.72;
+}
+
+.btn-font-bold {
+  font-weight: 900;
+  min-width: 28px;
 }
 
 .progress-dots {
@@ -432,6 +465,23 @@ h2 {
   text-decoration: none;
   margin-top: 6px;
   margin-bottom: 4px;
+}
+
+html.is-bold-text .paper-sheet,
+html.is-bold-text .paper-sheet p,
+html.is-bold-text .paper-sheet li,
+html.is-bold-text .paper-sheet span,
+html.is-bold-text .paper-sheet div,
+html.is-bold-text .paper-sheet button,
+html.is-bold-text .paper-sheet a {
+  font-weight: 700;
+}
+
+html.is-bold-text .paper-sheet h1,
+html.is-bold-text .paper-sheet h2,
+html.is-bold-text .paper-sheet strong,
+html.is-bold-text .paper-sheet .stat-value {
+  font-weight: 800;
 }
 
 .is-hidden {

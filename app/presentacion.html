@@ -28,6 +28,11 @@
       </div>
 
       <div class="topbar-actions">
+        <div class="font-controls" role="group" aria-label="Tamaño y grosor de letra">
+          <button type="button" class="chip-btn" id="btn-font-dec" aria-label="Reducir tamaño de letra" title="Reducir letra">-</button>
+          <button type="button" class="chip-btn" id="btn-font-inc" aria-label="Aumentar tamaño de letra" title="Aumentar letra">+</button>
+          <button type="button" class="chip-btn btn-font-bold" id="btn-font-bold" aria-label="Letra más gruesa" aria-pressed="false" title="Letra más gruesa">N</button>
+        </div>
         <button type="button" class="chip-btn" id="btn-sound" aria-label="Silenciar sonidos" aria-pressed="false" title="Sonidos activados">🔊</button>
         <button type="button" class="chip-btn" id="btn-overview" aria-expanded="false" aria-controls="overview-modal" title="Ver todas las diapositivas">
           📑 Índice
@@ -460,6 +465,7 @@
   </div>
 
   <script src="audio-fx.js?v=3"></script>
+  <script src="font-controls.js?v=1"></script>
   <script src="presentacion.js?v=6"></script>
 </body>
 </html>
